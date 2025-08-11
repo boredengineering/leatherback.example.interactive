@@ -20,9 +20,9 @@
     <br />
     <a href="https://github.com/othneildrew/Best-README-Template">View Demo</a>
     &middot;
-    <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive/search?q=is%3Aissue&type=issues">Report an Issue</a>
     &middot;
-    <a href="https://github.com/othneildrew/Best-README-Template/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive/discussions">Request Feature</a>
   </p>
   
 </div>
@@ -32,18 +32,6 @@
 # Intro
 
 This Omniverse Extension works as an example that shows how to run a policy in IsaacSim for a F1Tenth car based on the project Leatherback. The policy is trained on IsaacLab and further deployed on IsaacSim.
-
-
-
-## ROADMAP 
-
-- [x] Initial project setup
-- [ ] ZMQ support to test on real hardware
-- [ ] Support for JIT
-- [ ] button to import policy ONNX/JIT
-- [ ] Add Additional Templates w/ Examples
-- [ ] Isometric view for the intro
-- [ ] Add a dynamic way to control the waypoints
 
 ## Dependencies
 
@@ -78,6 +66,20 @@ IsaacSim has its own python binaries so you must install dependencies like onnxr
 ```
 
 This requires further work and automation, IsaacLab has a great example on this.
+
+## ROADMAP 
+
+- [x] Initial project setup
+- [ ] ZMQ support to test on real hardware
+- [ ] Support for JIT
+- [ ] button to import policy ONNX/JIT
+- [ ] Add Additional Templates w/ Examples
+- [ ] Isometric view for the intro
+- [ ] Add a dynamic way to control the waypoints
+
+
+
+
 
 
 > [!NOTE]  
