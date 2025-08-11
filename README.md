@@ -2,6 +2,7 @@
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://docs.python.org/3/whatsnew/3.11.html)
 ![Static Badge](https://img.shields.io/badge/License-Apache_2.0-blue.svg)
 [![Static Badge](https://img.shields.io/badge/Ubuntu-22.04-green)](https://releases.ubuntu.com/22.04/)
+[![IsaacSim](https://img.shields.io/badge/IsaacSim-4.5.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/4.5.0/index.html)
 
 <!-- PROJECT LOGO -->
 <br />
@@ -15,7 +16,7 @@
   <p align="center">
     An awesome template to jumpstart your IsaacSim projects !
     <br />
-    <a href="https://github.com/othneildrew/Best-README-Template"><strong>Explore the docs »</strong></a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive"><strong>TODO -- Explore the docs »</strong></a>
     <br />
     <br />
     <a href="https://github.com/othneildrew/Best-README-Template">View Demo</a>
@@ -33,11 +34,34 @@
 
 This Omniverse Extension works as an example that shows how to run a policy in IsaacSim for a F1Tenth car based on the project Leatherback. The policy is trained on IsaacLab and further deployed on IsaacSim.
 
+> [!IMPORTANT]  
+> This extension depends on a special extension that requires to me manually installed similar to IsaacLab.
+
 ## Dependencies
 
 This extension depends on a special extension that requires to me manually installed similar to IsaacLab.
 
-## Installation
+- leatherback.example.ackermann
+
+<!-- How to install the extension that runs inference -->
+
+## Getting Started
+
+To enable this extension, go to the Extension Manager menu and enable leatherback.example.interactive extension.
+
+Manual installation
+
+Go to the Extension Manager and in the drop down menu select Settings and add the path to the folder where the extension is located.
+
+Example:
+
+```bash
+/home/user/Documents/GitHub/boredengineer
+```
+
+The extension manager will automatically look for extension with the name leatherback.example.interactive
+
+### Install required Extensions
 
 **Step 1** - Go to the isaacsim root installation, (a.k.a where the python.sh is)
 
@@ -76,8 +100,8 @@ This requires further work and automation, IsaacLab has a great example on this.
 - [ ] Add Additional Templates w/ Examples
 - [ ] Isometric view for the intro
 - [ ] Add a dynamic way to control the waypoints
-
-
+- [ ] Video Tutorial demo the project and how to use it
+- [ ] DOCS
 
 
 

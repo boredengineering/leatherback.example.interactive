@@ -53,7 +53,7 @@ class LeatherbackExample(BaseSample):
         )
         # TODO: make a file importer
         script_dir = os.path.dirname(__file__)
-        relative_path = os.path.join("../../../../../", "leatherback")
+        relative_path = os.path.join("../../../../", "assets")
         full_path = os.path.abspath(os.path.join(script_dir, relative_path))
         usd_path = os.path.abspath(os.path.join(full_path, "leatherback_simple_better.usd"))
         # setup the robot
