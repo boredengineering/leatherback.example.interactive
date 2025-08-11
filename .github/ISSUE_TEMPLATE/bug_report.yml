@@ -5,12 +5,12 @@ body:
 - type: markdown
   attributes:
     value: |
-      **Your help in making Isaac Sim better is greatly appreciated!**
+      **Your help in making this extension better is greatly appreciated!**
 
       * Please ensure that:
-        * The issue hasn't already been reported by using the [issue search](https://github.com/isaac-sim/IsaacSim/search?q=is%3Aissue&type=issues).
-        * The issue is not listed in the Isaac Sim's [Known Issues](https://docs.isaacsim.omniverse.nvidia.com/latest/overview/known_issues.html) documentation.
-      * For questions, please consider [open a discussion](https://github.com/isaac-sim/IsaacSim/discussions).
+        * The issue hasn't already been reported by using the [issue search](https://github.com/boredengineering/leatherback.example.interactive/search?q=is%3Aissue&type=issues).
+        * The issue is not listed or related to the Isaac Sim's [Known Issues](https://docs.isaacsim.omniverse.nvidia.com/latest/overview/known_issues.html) documentation.
+      * For questions, please consider [open a discussion](https://github.com/boredengineering/leatherback.example.interactive/discussions).
       <br>
 
 - type: textarea
