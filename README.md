@@ -20,7 +20,7 @@
     <br />
     <a href="https://github.com/othneildrew/Best-README-Template">View Demo</a>
     &middot;
-    <a href="https://github.com/boredengineering/leatherback.example.interactive/search?q=is%3Aissue&type=issues">Report an Issue</a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive/issues">Report an Issue</a>
     &middot;
     <a href="https://github.com/boredengineering/leatherback.example.interactive/discussions">Request Feature</a>
   </p>
