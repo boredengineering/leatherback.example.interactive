@@ -7,7 +7,7 @@
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <a href="https://github.com/othneildrew/Best-README-Template">
+  <a href="https://github.com/boredengineering/leatherback.example.interactive">
     <img src="data/goatracer02.png" alt="Logo" >
   </a>
 
