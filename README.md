@@ -41,7 +41,7 @@ This Omniverse Extension works as an example that shows how to run a policy in I
 
 This extension depends on a special extension that requires to me manually installed similar to IsaacLab.
 
-- leatherback.example.ackermann
+- [leatherback.example.ackermann](https://github.com/boredengineering/leatherback.example.ackermann)
 
 <!-- How to install the extension that runs inference -->
 
