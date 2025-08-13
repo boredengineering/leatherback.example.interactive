@@ -16,7 +16,7 @@
   <p align="center">
     An awesome template to jumpstart your IsaacSim projects !
     <br />
-    <a href="https://github.com/boredengineering/leatherback.example.interactive"><strong>TODO -- Explore the docs »</strong></a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive"><strong>Coming Soon -- Explore the docs »</strong></a>
     <br />
     <br />
     <a href="https://github.com/boredengineering/leatherback.example.interactive">View Demo</a>
@@ -44,6 +44,7 @@ This extension depends on a special extension that requires to me manually insta
 - [leatherback.example.ackermann](https://github.com/boredengineering/leatherback.example.ackermann)
 
 <!-- How to install the extension that runs inference -->
+Please go to [leatherback.example.ackermann](https://github.com/boredengineering/leatherback.example.ackermann) and follow the instructions to get the extension running.
 
 ## Getting Started
 
@@ -61,63 +62,14 @@ Example:
 
 The extension manager will automatically look for extension with the name leatherback.example.interactive
 
-### Install required Extensions
-
-**Step 1** - Go to the isaacsim root installation, (a.k.a where the python.sh is)
-
-**Step 2**- Add the extension path to the ```setup_python_env.sh```
-
-At the very end of the script for the following line 
-
-```bash
-export PYTHONPATH=$PYTHONPATH ................ 
-```
-
-add the path to your awesome extension, as example:
-
-```bash
-:/home/user/Documents/GitHub/renanmb/leatherback-extensions/leatherback.policy.example
-```
-
-This is important so the extension manager can locate the extension.
-
-**Step 3** - Install the dependencies
-
-IsaacSim has its own python binaries so you must install dependencies like onnxruntime and onnx.
-
-```bash
-~/isaacsim ./python.sh -m pip install onnxruntime onnx
-```
-
-This requires further work and automation, IsaacLab has a great example on this.
-
 ## ROADMAP 
 
 - [x] Initial project setup
-- [ ] ZMQ support to test on real hardware
-- [ ] Support for JIT
 - [ ] button to import policy ONNX/JIT
-- [ ] Add Additional Templates w/ Examples
-- [ ] Isometric view for the intro
-- [ ] Add a dynamic way to control the waypoints
+- [ ] Support for JIT
+- [ ] ZMQ support to test on real hardware
+- [ ] click on viewport to generate waypoint
 - [ ] Video Tutorial demo the project and how to use it
-- [ ] DOCS
+- [ ] DOCS page and supporting material to create your own extension
 
 
-
-
-> [!NOTE]  
-> - This Project was done in IsaacSim 4.5 with Ubuntu 22.04, Nvidia Drivers 570.169 and CUDA version 12.8
-> - The extension that runs inference requires custom install
-
-> [!TIP]
-> Optional information to help a user be more successful.
-
-> [!IMPORTANT]  
-> Crucial information necessary for users to succeed.
-
-> [!WARNING]  
-> Critical content demanding immediate user attention due to potential risks.
-
-> [!CAUTION]
-> Negative potential consequences of an action.
