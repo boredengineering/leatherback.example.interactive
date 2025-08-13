@@ -19,7 +19,7 @@
     <a href="https://github.com/boredengineering/leatherback.example.interactive"><strong>Coming Soon -- Explore the docs »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/boredengineering/leatherback.example.interactive">View Demo</a>
+    <a href="https://github.com/boredengineering/leatherback.example.interactive">Coming Soon -- View Demo</a>
     &middot;
     <a href="https://github.com/boredengineering/leatherback.example.interactive/issues">Report an Issue</a>
     &middot;
