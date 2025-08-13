@@ -4,7 +4,7 @@ import omni
 import omni.appwindow  # Contains handle to keyboard
 
 from .base_ui import BaseSample
-from leatherback.policy.example.leatherback import LeatherbackPolicy
+from leatherback.example.ackermann.leatherback import LeatherbackPolicy
 
 import os
 from isaacsim.core.api.objects import VisualSphere
