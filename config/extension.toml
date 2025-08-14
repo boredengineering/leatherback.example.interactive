@@ -8,11 +8,14 @@ reloadable = true
 order = 0
 
 [package]
-version = "0.1.0"
+version = "0.0.1"
 changelog = "docs/CHANGELOG.md"
 readme = "docs/README.md"
 preview_image = "data/preview.png"
 icon = "data/icon.png"
+authors = ["Renan Monteiro Barbosa"]
+repository="https://github.com/boredengineering/leatherback.example.interactive"
+keywords="inference, isaaclab, ONNX, Pytorch, JIT, Leatherback"
 
 [dependencies]
 "omni.kit.uiapp" = {}
