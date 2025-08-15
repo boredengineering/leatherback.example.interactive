@@ -6,7 +6,7 @@ import omni.kit.app
 import omni.ui as ui
 from isaacsim.core.api import World
 from .base_ui import BaseSample
-from isaacsim.gui.components.ui_utils import btn_builder, get_style, setup_ui_headers
+from isaacsim.gui.components.ui_utils import btn_builder, get_style, setup_ui_headers, str_builder, combo_cb_str_builder
 
 
 class BaseSampleUITemplate:
@@ -85,6 +85,15 @@ class BaseSampleUITemplate:
                 }
                 self._buttons["Reset"] = btn_builder(**dict)
                 self._buttons["Reset"].enabled = False
+                dict = {
+                    "label": "Filepath",
+                    "type": "stringfield",
+                    "default_val" : "/home/",
+                    "tooltip": "Choose the box to let parts fall into",
+                    "use_folder_picker" : True,
+                }
+                self._buttons["Filepath"] = str_builder(**dict) # Returns model of Stringfield
+                # self._buttons["Filepath"] = combo_cb_str_builder(**dict) # Returns (cb_model, str_field_model)
 
         return
 
@@ -97,6 +106,8 @@ class BaseSampleUITemplate:
 
     def _on_load_world(self):
         async def _on_load_world_async():
+            _filepath = self._buttons["Filepath"].get_value_as_string()
+            self._sample._relative_path = _filepath
             await self._sample.load_world_async()
             await omni.kit.app.get_app().next_update_async()
             self._sample._world.add_stage_callback("stage_event_1", self.on_stage_event)

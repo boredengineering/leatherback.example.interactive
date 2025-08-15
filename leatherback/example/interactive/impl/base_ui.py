@@ -12,6 +12,7 @@ class BaseSample(object):
         self._world = None
         self._current_tasks = None
         self._world_settings = {"physics_dt": 1.0 / 60.0, "stage_units_in_meters": 1.0, "rendering_dt": 1.0 / 60.0} # change
+        self._relative_path = None
         # self._logging_info = ""
         return
 

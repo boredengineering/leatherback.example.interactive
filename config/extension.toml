@@ -9,6 +9,8 @@ order = 0
 
 [package]
 version = "0.0.1"
+title = "leatherback-example-interactive"
+description = "This is a Policy Based Robot Control Example extension for deploying reinforcement learning policies in Isaac Sim for ackermann wheeled robots such as the Leatherback."
 changelog = "docs/CHANGELOG.md"
 readme = "docs/README.md"
 preview_image = "data/preview.png"

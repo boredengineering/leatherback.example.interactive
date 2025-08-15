@@ -16,6 +16,7 @@ class LeatherbackExampleExtension(omni.ext.IExt):
         self.category = "Policy"
 
         overview = "This Example shows a F1Tenth car based on the project Leatherback"
+        overview += "\n\tPlease Refer to the Github for documentation on how to properly use it"
         # overview += "\n\tKeybord Input:"
         # overview += "\n\t\tup arrow / numpad 8: Move Forward"
         # overview += "\n\t\tdown arrow/ numpad 2: Move Reverse"
@@ -30,9 +31,9 @@ class LeatherbackExampleExtension(omni.ext.IExt):
             "ext_id": ext_id,
             "file_path": os.path.abspath(__file__),
             "title": "Leatherback",
-            "doc_link": "https://github.com/renanmb", # change
+            "doc_link": "https://github.com/renanmb", 
             "overview": overview,
-            "sample": LeatherbackExample(), # change
+            "sample": LeatherbackExample(), 
         }
 
         ui_handle = BaseSampleUITemplate(**ui_kwargs)

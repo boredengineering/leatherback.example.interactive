@@ -12,7 +12,6 @@ from isaacsim.core.api.objects import VisualSphere
 class LeatherbackExample(BaseSample):
     def __init__(self) -> None:
         super().__init__()
-        # my_world = World(stage_units_in_meters=1.0, physics_dt=1 / 60, rendering_dt=1 / 50)
         self._world_settings["stage_units_in_meters"] = 1.0
         self._world_settings["physics_dt"] = 1 / 60 # 1.0 / 500.0 # change
         self._world_settings["rendering_dt"] = 1 / 50 # 10.0 / 500.0 # change
@@ -51,11 +50,16 @@ class LeatherbackExample(BaseSample):
             dynamic_friction=0.2,
             restitution=0.01,
         )
-        # TODO: make a file importer
         script_dir = os.path.dirname(__file__)
-        relative_path = os.path.join("../../../../", "assets")
-        full_path = os.path.abspath(os.path.join(script_dir, relative_path))
-        usd_path = os.path.abspath(os.path.join(full_path, "leatherback_simple_better.usd"))
+        # The ui-component-library has no function so it only gets the stringfield on change: so its set to "/home/"
+        if self._relative_path == "/home/":
+            relative_path = os.path.join("../../../../", "assets")
+            full_path = os.path.abspath(os.path.join(script_dir, relative_path))
+            usd_path = os.path.abspath(os.path.join(full_path, "leatherback_simple_better.usd"))
+        else:
+            relative_path = self._relative_path
+            full_path = os.path.abspath(os.path.join(script_dir, relative_path))
+            usd_path = os.path.abspath(os.path.join(full_path, "leatherback_simple_better.usd"))
         # setup the robot
         self.leatherback = LeatherbackPolicy(
             prim_path="/World/leatherback", 
@@ -80,8 +84,10 @@ class LeatherbackExample(BaseSample):
         self._sub_keyboard = self._input.subscribe_to_keyboard_events(self._keyboard, self._sub_keyboard_event)
         self._sub_mouse = self._input.subscribe_to_mouse_events(self.mouse, self._sub_mouse_event)
         # there is no subscribe_to_mouse_events
-        self.val = self._input.get_mouse_value(self.mouse, carb.input.MouseInput.MIDDLE_BUTTON)
-        if self.val: print(f"MIDDLE_BUTTON : {self.val}")
+        # carb.input.MouseEventType.MIDDLE_BUTTON_DOWN
+        # self.val = self._input.get_mouse_value(self.mouse, carb.input.MouseInput.MIDDLE_BUTTON)
+        # self.val = self._input.get_mouse_value(self.mouse, carb.input.MouseEventType.MIDDLE_BUTTON_DOWN)
+        # if self.val: print(f"MIDDLE_BUTTON : {self.val}")
         
 
         self._physics_ready = False
@@ -95,11 +101,10 @@ class LeatherbackExample(BaseSample):
     def on_physics_step(self, step_size) -> None:
         if self._physics_ready:
             self.leatherback.forward(step_size, self._base_command)
-            # self.spot.forward(step_size, self._base_command) # change
             VisualSphere(
                 prim_path="/new_cube_2",
                 name="cube_1",
-                position=self._base_command, #np.array([0, 0, 1.0]),
+                position=self._base_command,
                 # scale=np.array([0.6, 0.5, 0.2]),
                 # size=1.0,
                 radius = 0.1,
@@ -108,10 +113,7 @@ class LeatherbackExample(BaseSample):
         else:
             self._physics_ready = True
             self.leatherback.robot.initialize()
-            # Need to review the code and implement
-            # self.spot.initialize() # change
-            # self.spot.post_reset() # change
-            # self.spot.robot.set_joints_default_state(self.spot.default_pos) # change
+            self.leatherback.robot.post_reset()
     
     # region Command input
     # change this to mouse stuff
@@ -131,14 +133,16 @@ class LeatherbackExample(BaseSample):
         return True
     
     # region _sub_mouse_event
-    def _sub_mouse_event(self, event, *args, **kwargs) -> bool:
+    def _sub_mouse_event(self, event: carb.input.MouseEvent, *args, **kwargs) -> bool:
         """Subscriber callback to when kit is updated."""
 
         # when a key is pressed or released  the command is adjusted w.r.t the key-mapping
-        if event.type == carb.input.MouseEventType.MIDDLE_BUTTON_DOWN:
+        if event.type == carb.input.MouseEventType.MIDDLE_BUTTON_DOWN and event.button == carb.input.MouseButton.MIDDLE:
             # self._base_command += np.array(self._input_keyboard_mapping[event.input.name])
             (x,y) = self._input.get_mouse_coords_pixel(self.mouse)
             print(f"get_mouse_coords_pixel : {x,y}")
+            val = self.input.get_mouse_value(self.mouse, carb.input.MouseInput.MIDDLE_BUTTON)
+            if val: print(f"MIDDLE_BUTTON : {val}")
         
         # The waypoint must be updated on release otherwise it gonna send a constant stream
         elif event.type == carb.input.MouseEventType.MIDDLE_BUTTON_UP:
@@ -150,7 +154,7 @@ class LeatherbackExample(BaseSample):
         return True
 
     def _timeline_timer_callback_fn(self, event) -> None:
-        if self.spot:
+        if self.leatherback:
             self._physics_ready = False
 
     def world_cleanup(self):
