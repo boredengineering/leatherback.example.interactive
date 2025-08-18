@@ -32,6 +32,7 @@ keywords="inference, isaaclab, ONNX, Pytorch, JIT, Leatherback"
 "isaacsim.robot_motion.motion_generation" = {}
 "isaacsim.robot.policy.examples" = {}
 "isaacsim.examples.extension" = {}
+"isaacsim.sensors.camera" = {}
 "omni.graph.action" = {}
 "omni.graph.nodes" = {}
 "omni.graph.core" = {}

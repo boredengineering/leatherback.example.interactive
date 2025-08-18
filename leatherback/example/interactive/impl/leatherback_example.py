@@ -8,6 +8,7 @@ from leatherback.example.ackermann.leatherback import LeatherbackPolicy
 
 import os
 from isaacsim.core.api.objects import VisualSphere
+from isaacsim.sensors.camera import Camera
 
 class LeatherbackExample(BaseSample):
     def __init__(self) -> None:
@@ -18,8 +19,7 @@ class LeatherbackExample(BaseSample):
         self._base_command = [0.0, 0.0, 0.0]
         self.base_command = [0.0, 0.0, 0.0]
 
-        # Modify this to get commands as waypoints
-        # bindings for keyboard to command
+        # bindings for keyboard to send a command
         self._input_keyboard_mapping = {
             # forward command
             "NUMPAD_8": [2.0, 0.0, 0.0],
@@ -68,6 +68,16 @@ class LeatherbackExample(BaseSample):
             usd_path = usd_path, 
             position=np.array([-1, 0, 0.05]), 
             )
+        # camera_prim_path = "/OmniverseKit_Persp" # Default perspective camera prim path
+        self.camera = Camera(
+                prim_path="/OmniverseKit_Persp",
+                # name="camera",
+                # position=np.array([0.0, 0.0, 25.0]),
+                # frequency=20,
+                # resolution=(256, 256),
+                # orientation=rot_utils.euler_angles_to_quats(np.array([0, 90, 0]), degrees=True),
+            )
+        self.camera.initialize()
 
         timeline = omni.timeline.get_timeline_interface()
         self._event_timer_callback = timeline.get_timeline_event_stream().create_subscription_to_pop_by_type(
@@ -82,14 +92,8 @@ class LeatherbackExample(BaseSample):
         self.mouse = self._appwindow.get_mouse()
 
         self._sub_keyboard = self._input.subscribe_to_keyboard_events(self._keyboard, self._sub_keyboard_event)
-        self._sub_mouse = self._input.subscribe_to_mouse_events(self.mouse, self._sub_mouse_event)
-        # there is no subscribe_to_mouse_events
-        # carb.input.MouseEventType.MIDDLE_BUTTON_DOWN
-        # self.val = self._input.get_mouse_value(self.mouse, carb.input.MouseInput.MIDDLE_BUTTON)
-        # self.val = self._input.get_mouse_value(self.mouse, carb.input.MouseEventType.MIDDLE_BUTTON_DOWN)
-        # if self.val: print(f"MIDDLE_BUTTON : {self.val}")
+        self._input_sub_id = self._input.subscribe_to_input_events(self._on_input_event, order=-10000)
         
-
         self._physics_ready = False
         self.get_world().add_physics_callback("physics_step", callback_fn=self.on_physics_step)
         await self.get_world().play_async()
@@ -115,8 +119,7 @@ class LeatherbackExample(BaseSample):
             self.leatherback.robot.initialize()
             self.leatherback.robot.post_reset()
     
-    # region Command input
-    # change this to mouse stuff
+    # Example on Subscribing to Keyboard Events
     def _sub_keyboard_event(self, event, *args, **kwargs) -> bool:
         """Subscriber callback to when kit is updated."""
 
@@ -131,27 +134,48 @@ class LeatherbackExample(BaseSample):
             if event.input.name in self._input_keyboard_mapping:
                 self._base_command -= np.array(self._input_keyboard_mapping[event.input.name])
         return True
-    
-    # region _sub_mouse_event
-    def _sub_mouse_event(self, event: carb.input.MouseEvent, *args, **kwargs) -> bool:
-        """Subscriber callback to when kit is updated."""
-
-        # when a key is pressed or released  the command is adjusted w.r.t the key-mapping
-        if event.type == carb.input.MouseEventType.MIDDLE_BUTTON_DOWN and event.button == carb.input.MouseButton.MIDDLE:
-            # self._base_command += np.array(self._input_keyboard_mapping[event.input.name])
-            (x,y) = self._input.get_mouse_coords_pixel(self.mouse)
-            print(f"get_mouse_coords_pixel : {x,y}")
-            val = self.input.get_mouse_value(self.mouse, carb.input.MouseInput.MIDDLE_BUTTON)
-            if val: print(f"MIDDLE_BUTTON : {val}")
         
-        # The waypoint must be updated on release otherwise it gonna send a constant stream
-        elif event.type == carb.input.MouseEventType.MIDDLE_BUTTON_UP:
-            (x,y) = self._input.get_mouse_coords_pixel(self.mouse)
-            print(f"get_mouse_coords_pixel : {x,y}")
-        #     # on release, the command is decremented
-        #     if event.input.name in self._input_keyboard_mapping:
-        #         self._base_command -= np.array(self._input_keyboard_mapping[event.input.name])
-        return True
+    # Example on Subscribing to Mouse Events
+    def _on_input_event(self, event, *_):
+        if event.deviceType == carb.input.DeviceType.MOUSE:
+            return self._on_global_mouse_event(event.event)
+        else:
+            return True
+
+    def _on_global_mouse_event(self, event, *_):
+        viewport_w, viewport_h = self._input.get_viewport_size(self.mouse)
+        camera_w, camera_h = self.camera.get_resolution()
+        # Normalize viewport coords -> [0,1]
+        u = x / viewport_w
+        v = y / viewport_h
+
+        # Scale to camera pixel coords
+        cam_x = u * camera_w
+        cam_y = v * camera_h
+
+        depth_img = self.camera.get_depth()
+        depth_value = depth_img[int(cam_y), int(cam_x)]
+        
+        # We care only mouse down
+        while True:
+            if event.type == carb.input.MouseEventType.MIDDLE_BUTTON_DOWN:
+                break
+            return True
+
+        # (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
+        (x, y) = self._input.get_mouse_coords_pixel(self.mouse)
+        print(f"get_mouse_coords_pixel : {x,y}")
+        # Add get_world_points_from_image_coords from extension isaacsim.sensors.camera
+        # It is not generating the right coordinates
+        # points_2d = np.array([[x, y]]) 
+        # points_3d = self.camera.get_world_points_from_image_coords(points_2d, 
+        #                                                            np.array([24.94, 24.9]) # depth is required
+        #                                                            )
+        points_2d = np.array([[cam_x, cam_y]], dtype=np.float32)
+        depths    = np.array([depth_value], dtype=np.float32)
+        points_3d = self.camera.get_world_points_from_image_coords(points_2d, depths)
+        print(f"Camera points 3D : {points_3d}")
+    # End of Example
 
     def _timeline_timer_callback_fn(self, event) -> None:
         if self.leatherback:
