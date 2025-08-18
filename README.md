@@ -38,9 +38,11 @@ This Omniverse Extension works as an example that shows how to run a policy in I
 
 ## Dependencies
 
-This extension depends on a special extension that requires to me manually installed similar to IsaacLab.
+This extension depends on a special extension ```leatherback.example.ackermann``` that requires to me manually installed similar to IsaacLab.
 
 - [leatherback.example.ackermann](https://github.com/boredengineering/leatherback.example.ackermann)
+- [IsaacLab](https://github.com/isaac-sim/IsaacLab)
+- [IsaacSim](https://github.com/isaac-sim/IsaacSim)
 
 <!-- How to install the extension that runs inference -->
 Please go to [leatherback.example.ackermann](https://github.com/boredengineering/leatherback.example.ackermann) and follow the instructions to get the extension running.
@@ -86,6 +88,17 @@ The end goal would be a sample to build Sim2Real and Real2Sim applications that 
   
 </div>
 
+## Acknowledgement
 
+If you find this work useful for your research/project, please be so kind to give a star and citing this work.
 
-
+```bibtex
+@misc{LeatherbackExampleInteractive,
+  author       = {Renan Monteiro Barbosa},
+  title        = {Leatherback Example Interactive},
+  year         = {2025},
+  publisher    = {GitHub},
+  journal      = {GitHub repository},
+  howpublished = {\url{https://github.com/boredengineering/leatherback.example.interactive}},
+}
+```
