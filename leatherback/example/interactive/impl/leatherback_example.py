@@ -162,6 +162,8 @@ class LeatherbackExample(BaseSample):
         (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
         # (x, y) = self._input.get_mouse_coords_pixel(self.mouse)
         print(f"get_mouse_coords_pixel : {x,y}")
+        # x *= ui.Workspace.get_main_window_width()
+        # y *= ui.Workspace.get_main_window_height()
         x *= width
         y *= height
         depth_img = self.camera.get_depth()
