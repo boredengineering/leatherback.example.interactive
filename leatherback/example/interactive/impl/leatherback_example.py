@@ -78,6 +78,9 @@ class LeatherbackExample(BaseSample):
                 # orientation=rot_utils.euler_angles_to_quats(np.array([0, 90, 0]), degrees=True),
             )
         self.camera.initialize()
+        self.camera.add_distance_to_image_plane_to_frame()
+        self.camera.add_distance_to_camera_to_frame()
+        self.camera.get_current_frame()["distance_to_camera"]
 
         timeline = omni.timeline.get_timeline_interface()
         self._event_timer_callback = timeline.get_timeline_event_stream().create_subscription_to_pop_by_type(
@@ -105,6 +108,7 @@ class LeatherbackExample(BaseSample):
     def on_physics_step(self, step_size) -> None:
         if self._physics_ready:
             self.leatherback.forward(step_size, self._base_command)
+            print(f"Base Command: {self._base_command}")
             VisualSphere(
                 prim_path="/new_cube_2",
                 name="cube_1",
@@ -144,18 +148,10 @@ class LeatherbackExample(BaseSample):
 
     def _on_global_mouse_event(self, event, *_):
         # Get Viewport dimensions
-        viewport_w, viewport_h = self._input.get_viewport_size(self.mouse)
-        camera_w, camera_h = self.camera.get_resolution()
-        # Normalize viewport coords -> [0,1]
-        u = x / viewport_w
-        v = y / viewport_h
-
-        # Scale to camera pixel coords
-        cam_x = u * camera_w
-        cam_y = v * camera_h
-
-        depth_img = self.camera.get_depth()
-        depth_value = depth_img[int(cam_y), int(cam_x)]
+        # viewport_api = omni.kit.viewport.utility.get_active_viewport()
+        # (width, height) = viewport_api.get_texture_resolution()
+        # viewport_w, viewport_h = self._input.get_viewport_size(self.mouse) # dont exist get_viewport_size 
+        width, height = self.camera.get_resolution()
         
         # We care only mouse down
         while True:
@@ -163,19 +159,20 @@ class LeatherbackExample(BaseSample):
                 break
             return True
 
-        # (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
-        (x, y) = self._input.get_mouse_coords_pixel(self.mouse)
+        (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
+        # (x, y) = self._input.get_mouse_coords_pixel(self.mouse)
         print(f"get_mouse_coords_pixel : {x,y}")
-        # Add get_world_points_from_image_coords from extension isaacsim.sensors.camera
-        # It is not generating the right coordinates
-        # points_2d = np.array([[x, y]]) 
-        # points_3d = self.camera.get_world_points_from_image_coords(points_2d, 
-        #                                                            np.array([24.94, 24.9]) # depth is required
-        #                                                            )
-        points_2d = np.array([[cam_x, cam_y]], dtype=np.float32)
+        x *= width
+        y *= height
+        depth_img = self.camera.get_depth()
+        # depth_img = self.camera.get_current_frame()["distance_to_camera"]
+        # print(f"depth_img : {depth_img}")
+        depth_value = depth_img[int(y), int(x)]
+        points_2d = np.array([[x, y]], dtype=np.float32)
         depths    = np.array([depth_value], dtype=np.float32)
         points_3d = self.camera.get_world_points_from_image_coords(points_2d, depths)
-        print(f"Camera points 3D : {points_3d}")
+        flat_points_3d = points_3d.flatten().tolist()
+        self._base_command = flat_points_3d
     # End of Example
 
     def _timeline_timer_callback_fn(self, event) -> None:
