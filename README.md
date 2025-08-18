@@ -64,6 +64,17 @@ The extension manager will automatically look for extension with the name leathe
 
 ## ROADMAP 
 
+<!-- PROJECT Meme -->
+<br />
+<div align="center">
+  <a href="https://github.com/boredengineering/leatherback.example.interactive">
+    <img src="data/leatherback-extension.png" alt="Logo" width="300">
+  </a>
+
+  <h3 align="center">BIG PLANS !!!</h3>
+  
+</div>
+
 - [x] Initial project setup
 - [ ] button to import policy ONNX/JIT
 - [ ] Support for JIT
