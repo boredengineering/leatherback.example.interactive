@@ -143,6 +143,7 @@ class LeatherbackExample(BaseSample):
             return True
 
     def _on_global_mouse_event(self, event, *_):
+        # Get Viewport dimensions
         viewport_w, viewport_h = self._input.get_viewport_size(self.mouse)
         camera_w, camera_h = self.camera.get_resolution()
         # Normalize viewport coords -> [0,1]
