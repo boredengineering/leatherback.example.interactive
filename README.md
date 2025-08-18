@@ -27,8 +27,7 @@
   </p>
   
 </div>
-<!-- TODO: Add the youtube link for the Demoa nd setup the Issues page -->
-<!-- TODO: Add a github page for the docs -->
+<!-- Description: This extension allows you to play a 3rd person videogame with your real robot -->
 
 # Intro
 
@@ -64,6 +63,18 @@ The extension manager will automatically look for extension with the name leathe
 
 ## ROADMAP 
 
+The end goal would be a sample to build Sim2Real and Real2Sim applications that beyond facilitating debugging the policy, also would allow controlling the robot in real time as well rendering the environment given sensor inputs.
+
+- [x] Initial project setup
+- [ ] ZMQ support
+- [ ] REAL2SIM support
+- [ ] Script for building your own policy controller
+- [ ] Add testing and debugging for auto-commit
+- [ ] Linter for improving project readability
+- [ ] click on viewport to generate waypoint
+- [ ] Video Tutorial demo the project and how to use it
+- [ ] DOCS page and supporting material to create your own extension
+
 <!-- PROJECT Meme -->
 <br />
 <div align="center">
@@ -75,12 +86,6 @@ The extension manager will automatically look for extension with the name leathe
   
 </div>
 
-- [x] Initial project setup
-- [ ] button to import policy ONNX/JIT
-- [ ] Support for JIT
-- [ ] ZMQ support to test on real hardware
-- [ ] click on viewport to generate waypoint
-- [ ] Video Tutorial demo the project and how to use it
-- [ ] DOCS page and supporting material to create your own extension
+
 
 
