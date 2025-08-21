@@ -17,7 +17,9 @@ class LeatherbackExampleExtension(omni.ext.IExt):
 
         overview = "This Example shows a F1Tenth car based on the project Leatherback"
         overview += "\n\tPlease Refer to the Github for documentation on how to properly use it"
-        # overview += "\n\tKeybord Input:"
+        overview += "\n\tMouse Input:"
+        overview += "\n\t\tFirst left click on the viewport to select Environment"
+        overview += "\n\t\tMiddle mouse Button: generate waypoint"
         # overview += "\n\t\tup arrow / numpad 8: Move Forward"
         # overview += "\n\t\tdown arrow/ numpad 2: Move Reverse"
         # overview += "\n\t\tleft arrow/ numpad 4: Move Left"

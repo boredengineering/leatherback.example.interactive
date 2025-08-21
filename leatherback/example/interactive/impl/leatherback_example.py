@@ -12,6 +12,8 @@ from isaacsim.sensors.camera import Camera
 
 import omni.kit.viewport.utility as vp_utils
 import omni.ui as ui
+import omni.usd
+from pxr import Usd, UsdGeom, UsdLux, Sdf, Gf
 # import carb.input
 
 class LeatherbackExample(BaseSample):
@@ -72,9 +74,10 @@ class LeatherbackExample(BaseSample):
             usd_path = usd_path, 
             position=np.array([-1, 0, 0.05]), 
             )
-        # camera_prim_path = "/OmniverseKit_Persp" # Default perspective camera prim path
+        # Setup the Camera
+        camera_prim_path = "/OmniverseKit_Persp" # Default perspective camera prim path
         self.camera = Camera(
-                prim_path="/OmniverseKit_Persp",
+                prim_path = camera_prim_path,
                 # name="camera",
                 # position=np.array([0.0, 0.0, 25.0]),
                 # frequency=20,
@@ -85,6 +88,14 @@ class LeatherbackExample(BaseSample):
         self.camera.add_distance_to_image_plane_to_frame()
         self.camera.add_distance_to_camera_to_frame()
         self.camera.get_current_frame()["distance_to_camera"]
+        # Add Lights
+        stage = omni.usd.get_context().get_stage()
+        light_prim_path="/World/DomeLight"
+        intensity=1000
+        exposure=0.0
+        dome_light = UsdLux.DomeLight.Define(stage, light_prim_path)
+        dome_light.GetIntensityAttr().Set(intensity)
+        dome_light.GetExposureAttr().Set(exposure)
 
         timeline = omni.timeline.get_timeline_interface()
         self._event_timer_callback = timeline.get_timeline_event_stream().create_subscription_to_pop_by_type(
@@ -113,8 +124,8 @@ class LeatherbackExample(BaseSample):
             self.leatherback.forward(step_size, self._base_command)
             # print(f"Base Command: {self._base_command}")
             VisualSphere(
-                prim_path="/new_cube_2",
-                name="cube_1",
+                prim_path="/new_sphere",
+                name="sphere_1",
                 position=self._base_command,
                 # scale=np.array([0.6, 0.5, 0.2]),
                 # size=1.0,

@@ -63,19 +63,24 @@ Example:
 
 The extension manager will automatically look for extension with the name leatherback.example.interactive
 
+## Usage
+
+Step 1: Click on the viewport with the left mouse button to select the environment
+
+Step 2: Use the middle mouse button to generate the waypoints
+
 ## ROADMAP 
 
 The end goal would be a sample to build Sim2Real and Real2Sim applications that beyond facilitating debugging the policy, also would allow controlling the robot in real time as well rendering the environment given sensor inputs.
 
 - [x] Initial project setup
+- [ ] DOCS + material to create your own extension
 - [ ] ZMQ support
 - [ ] REAL2SIM support
 - [ ] Script for building your own policy controller
 - [ ] Add testing and debugging for auto-commit
 - [ ] Linter for improving project readability
-- [ ] click on viewport to generate waypoint
 - [ ] Video Tutorial demo the project and how to use it
-- [ ] DOCS page and supporting material to create your own extension
 
 <!-- PROJECT Meme -->
 <br />
