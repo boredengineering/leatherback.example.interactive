@@ -10,6 +10,10 @@ import os
 from isaacsim.core.api.objects import VisualSphere
 from isaacsim.sensors.camera import Camera
 
+import omni.kit.viewport.utility as vp_utils
+import omni.ui as ui
+# import carb.input
+
 class LeatherbackExample(BaseSample):
     def __init__(self) -> None:
         super().__init__()
@@ -86,8 +90,7 @@ class LeatherbackExample(BaseSample):
         self._event_timer_callback = timeline.get_timeline_event_stream().create_subscription_to_pop_by_type(
             int(omni.timeline.TimelineEventType.STOP), self._timeline_timer_callback_fn
         )
-    # region Command input
-    # change this to take the mouse stuff
+    # Example on how to subscribe to Mouse and Keyboard
     async def setup_post_load(self) -> None:
         self._appwindow = omni.appwindow.get_default_app_window()
         self._input = carb.input.acquire_input_interface() 
@@ -108,7 +111,7 @@ class LeatherbackExample(BaseSample):
     def on_physics_step(self, step_size) -> None:
         if self._physics_ready:
             self.leatherback.forward(step_size, self._base_command)
-            print(f"Base Command: {self._base_command}")
+            # print(f"Base Command: {self._base_command}")
             VisualSphere(
                 prim_path="/new_cube_2",
                 name="cube_1",
@@ -148,9 +151,10 @@ class LeatherbackExample(BaseSample):
 
     def _on_global_mouse_event(self, event, *_):
         # Get Viewport dimensions
-        # viewport_api = omni.kit.viewport.utility.get_active_viewport()
-        # (width, height) = viewport_api.get_texture_resolution()
-        # viewport_w, viewport_h = self._input.get_viewport_size(self.mouse) # dont exist get_viewport_size 
+        viewport = ui.Workspace.get_window("Viewport")
+        # Get the position (x, y) and size (width, height) of the viewport
+        vp_x, vp_y, vp_width, vp_height = viewport.position_x, viewport.position_y, viewport.width, viewport.height
+        # Get camera resolution
         width, height = self.camera.get_resolution()
         
         # We care only mouse down
@@ -158,24 +162,45 @@ class LeatherbackExample(BaseSample):
             if event.type == carb.input.MouseEventType.MIDDLE_BUTTON_DOWN:
                 break
             return True
+        # Get mouse coords 
+        # (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
+        mx, my = self._input.get_mouse_coords_pixel(self.mouse)
+        
+        # 3. Get main window size - For later, check if inside viewport and which viewport
+        win_w = ui.Workspace.get_main_window_width()
+        win_h = ui.Workspace.get_main_window_height()
 
-        (x, y) = self._input.get_mouse_coords_normalized(self.mouse) # None
-        # (x, y) = self._input.get_mouse_coords_pixel(self.mouse)
-        print(f"get_mouse_coords_pixel : {x,y}")
-        # x *= ui.Workspace.get_main_window_width()
-        # y *= ui.Workspace.get_main_window_height()
-        x *= width
-        y *= height
-        depth_img = self.camera.get_depth()
-        # depth_img = self.camera.get_current_frame()["distance_to_camera"]
-        # print(f"depth_img : {depth_img}")
+        # Map Viewport into camera pixel coords
+        nw = width / vp_width
+        nh = height / vp_height
+        w = vp_x + vp_width
+        h = vp_y + vp_height
+        # Clamp coords into valid range
+        vx = np.clip(mx, vp_x, w - 1)
+        vy = np.clip(my, vp_y, h - 1)
+        # Find mouse pixel coords in reference to camera pixel coords
+        x = vx * nw
+        y = vy * nh
+        
+        depth_img = self.camera.get_depth() # shape: (width, height, 1)
         depth_value = depth_img[int(y), int(x)]
         points_2d = np.array([[x, y]], dtype=np.float32)
         depths    = np.array([depth_value], dtype=np.float32)
         points_3d = self.camera.get_world_points_from_image_coords(points_2d, depths)
+        # Generate base command
         flat_points_3d = points_3d.flatten().tolist()
         self._base_command = flat_points_3d
-    # End of Example
+        # --------------------------------------------
+        # For debugging - close but not accurate, work needed
+        # --------------------------------------------
+        # print(f"Viewport Location (x, y): ({vp_x}, {vp_y})")
+        # print(f"Viewport Size (width, height): ({vp_width}, {vp_height})")
+        # print(f"Camera Size (width, height): ({width}, {height})")
+        # print(f"get_mouse_coords_normalized : {x,y}")
+        # print(f"get_mouse_coords_pixel : {mx,my}")
+        # print(f"Mapped coordinates: {x , y}")
+        # print("3D:", self._base_command)
+    # End of Example: Subscribing to Mouse Events
 
     def _timeline_timer_callback_fn(self, event) -> None:
         if self.leatherback:
